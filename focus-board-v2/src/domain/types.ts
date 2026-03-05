@@ -1,17 +1,16 @@
-export interface Card {
+export type Card = {
   id: string
   title: string
-  description?: string
-  createdAt: Date
+  completed: boolean
 }
 
-export interface List {
+export type List = {
   id: string
   title: string
   cards: Card[]
 }
 
-export interface Board {
+export type Board = {
   id: string
   title: string
   lists: List[]
