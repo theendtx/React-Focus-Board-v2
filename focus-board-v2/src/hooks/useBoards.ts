@@ -1,9 +1,30 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import type { Board } from "../domain/types"
 
 export function useBoards(initialBoards: Board[]) {
 
-  const [boards, setBoards] = useState<Board[]>(initialBoards)
+  const [boards, setBoards] = useState<Board[]>(() => {
+    const stored = localStorage.getItem("boards")
+
+    if (!stored) return initialBoards
+
+    try {
+      const parsed: unknown = JSON.parse(stored)
+
+      if (Array.isArray(parsed)) {
+        return parsed as Board[]
+      }
+
+      return initialBoards
+
+    } catch {
+      return initialBoards
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem("boards", JSON.stringify(boards))
+  }, [boards])
 
   const addCard = (
     boardId: string,
