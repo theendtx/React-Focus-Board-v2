@@ -1,10 +1,12 @@
 import { useState } from "react"
 import type { List as ListType } from "../domain/types"
 import Card from "./Card"
+import type { Filter } from "../domain/types"
 
 type ListProps = {
   list: ListType
   boardId: string
+  filter: Filter
   addCard: (
     boardId: string,
     listId: string,
@@ -16,10 +18,10 @@ type ListProps = {
     cardId: string
   ) => void
 }
-
 export default function List({
   list,
   boardId,
+  filter,
   addCard,
   deleteCard
 }: ListProps) {
@@ -31,11 +33,17 @@ export default function List({
     setTitle("")
   }
 
+  const filteredCards = list.cards.filter(card => {
+  if (filter === "active") return !card.completed
+  if (filter === "completed") return card.completed
+  return true
+})
+
   return (
     <div>
       <h3>{list.title}</h3>
 
-      {list.cards.map(card => (
+      {filteredCards.map(card => (
         <Card
           key={card.id}
           card={card}

@@ -15,3 +15,5 @@ export type Board = {
   title: string
   lists: List[]
 }
+
+export type Filter = "all" | "active" | "completed"

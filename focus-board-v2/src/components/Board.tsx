@@ -1,8 +1,10 @@
 import type { Board as BoardType } from "../domain/types"
 import List from "./List"
+import type { Filter } from "../domain/types"
 
 type BoardProps = {
   board: BoardType
+  filter: Filter
   addCard: (
     boardId: string,
     listId: string,
@@ -17,6 +19,7 @@ type BoardProps = {
 
 export default function Board({
   board,
+  filter,
   addCard,
   deleteCard
 }: BoardProps) {
@@ -29,6 +32,7 @@ export default function Board({
           key={list.id}
           list={list}
           boardId={board.id}
+          filter={filter}
           addCard={addCard}
           deleteCard={deleteCard}
         />

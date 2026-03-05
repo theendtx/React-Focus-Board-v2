@@ -1,6 +1,7 @@
 import { useState } from "react"
 import type { Board } from "../domain/types"
 import BoardComponent from "../components/Board"
+import type { Filter } from "../domain/types"
 
 const initialBoards: Board[] = [
   {
@@ -24,6 +25,7 @@ const initialBoards: Board[] = [
 
 export default function App() {
   const [boards, setBoards] = useState<Board[]>(initialBoards)
+  const [filter, setFilter] = useState<Filter>("all")
 
   // ADD CARD
   const addCard = (
@@ -86,10 +88,15 @@ export default function App() {
 
   return (
     <div>
+      <button onClick={() => setFilter("all")}>All</button>
+      <button onClick={() => setFilter("active")}>Active</button>
+      <button onClick={() => setFilter("completed")}>Completed</button>
+
       {boards.map(board => (
         <BoardComponent
           key={board.id}
           board={board}
+          filter={filter}
           addCard={addCard}
           deleteCard={deleteCard}
         />
