@@ -16,6 +16,11 @@ type BoardProps = {
     listId: string,
     cardId: string
   ) => void
+  toggleCard: (
+    boardId: string,
+    listId: string,
+    cardId: string
+  ) => void
 }
 
 export default function Board({
@@ -23,7 +28,8 @@ export default function Board({
   filter,
   search,
   addCard,
-  deleteCard
+  deleteCard,
+  toggleCard
 }: BoardProps) {
   return (
     <section className="board-card">
@@ -38,6 +44,7 @@ export default function Board({
           search={search}
           addCard={addCard}
           deleteCard={deleteCard}
+          toggleCard={toggleCard}
         />
       ))}
     </section>

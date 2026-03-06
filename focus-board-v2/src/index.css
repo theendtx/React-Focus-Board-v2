@@ -16,7 +16,7 @@ body {
 body {
   min-height: 100vh;
   color: inherit;
-  background: #f6f9fb;
+  background: #f5f4f8;
   position: relative;
 }
 
@@ -26,23 +26,23 @@ body::before {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(1200px 720px at -8% -10%, #dceee6 0%, transparent 62%),
-    radial-gradient(1050px 680px at 110% 0%, #dbe5ff 0%, transparent 55%),
-    radial-gradient(1050px 780px at 50% 120%, #dff2ff 0%, transparent 58%),
-    linear-gradient(160deg, #f7fbfe 0%, #eef5f8 48%, #f7faf7 100%);
+    radial-gradient(1200px 720px at -10% -15%, #ffffff 0%, transparent 62%),
+    radial-gradient(1050px 680px at 105% -10%, #ddd8f6 0%, transparent 58%),
+    radial-gradient(1000px 760px at 46% 115%, #d7d9e1 0%, transparent 57%),
+    linear-gradient(156deg, #fbfbfd 0%, #eeedf3 50%, #f9f9fc 100%);
 }
 
 body.dark {
   color: #f1f3f5;
-  background: #0b1017;
+  background: #141320;
 }
 
 body.dark::before {
   background:
-    radial-gradient(1100px 700px at -8% -8%, #163a3b 0%, transparent 62%),
-    radial-gradient(1200px 760px at 112% 0%, #1a2b52 0%, transparent 58%),
-    radial-gradient(1000px 760px at 50% 115%, #0f2743 0%, transparent 55%),
-    linear-gradient(165deg, #0b1118 0%, #090f17 46%, #0a121f 100%);
+    radial-gradient(1000px 700px at -8% -8%, #2f3047 0%, transparent 62%),
+    radial-gradient(1100px 780px at 110% -5%, #4a3f71 0%, transparent 56%),
+    radial-gradient(1000px 760px at 50% 118%, #2a2f41 0%, transparent 56%),
+    linear-gradient(165deg, #141422 0%, #12121e 46%, #1b1c2a 100%);
 }
 
 #root {
@@ -218,6 +218,25 @@ body.dark::before {
 .task-title {
   font-weight: 500;
   word-break: break-word;
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.task-check {
+  accent-color: #7f68d6;
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+}
+
+.task-title.done {
+  opacity: 0.65;
+  text-decoration: line-through;
 }
 
 .add-row {

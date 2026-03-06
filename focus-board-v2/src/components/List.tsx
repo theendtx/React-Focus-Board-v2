@@ -19,6 +19,11 @@ type ListProps = {
     listId: string,
     cardId: string
   ) => void
+  toggleCard: (
+    boardId: string,
+    listId: string,
+    cardId: string
+  ) => void
 }
 export default function List({
   list,
@@ -26,7 +31,8 @@ export default function List({
   filter,
   search,
   addCard,
-  deleteCard
+  deleteCard,
+  toggleCard
 }: ListProps) {
   const [title, setTitle] = useState("")
 
@@ -65,6 +71,7 @@ export default function List({
             boardId={boardId}
             listId={list.id}
             deleteCard={deleteCard}
+            toggleCard={toggleCard}
           />
         ))}
       </div>

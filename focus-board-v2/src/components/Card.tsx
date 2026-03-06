@@ -1,5 +1,4 @@
 import type { Card as CardType } from "../domain/types"
-import { memo } from "react"
 
 type CardProps = {
   card: CardType
@@ -10,12 +9,31 @@ type CardProps = {
     listId: string,
     cardId: string
   ) => void
+  toggleCard: (
+    boardId: string,
+    listId: string,
+    cardId: string
+  ) => void
 }
 
-function Card({ card, boardId, listId, deleteCard }: CardProps) {
+export default function Card({
+  card,
+  boardId,
+  listId,
+  deleteCard,
+  toggleCard
+}: CardProps) {
   return (
     <article className="task-card">
-      <span className="task-title">{card.title}</span>
+      <label className="task-left">
+        <input
+          className="task-check"
+          type="checkbox"
+          checked={card.completed}
+          onChange={() => toggleCard(boardId, listId, card.id)}
+        />
+        <span className={`task-title ${card.completed ? "done" : ""}`}>{card.title}</span>
+      </label>
 
       <button
         className="delete-button"
@@ -26,5 +44,3 @@ function Card({ card, boardId, listId, deleteCard }: CardProps) {
     </article>
   )
 }
-
-export default memo(Card)
