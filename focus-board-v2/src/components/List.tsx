@@ -2,6 +2,7 @@ import { useState } from "react"
 import type { List as ListType } from "../domain/types"
 import Card from "./Card"
 import type { Filter } from "../domain/types"
+import { useMemo } from "react"
 
 type ListProps = {
   list: ListType
@@ -33,11 +34,13 @@ export default function List({
     setTitle("")
   }
 
-  const filteredCards = list.cards.filter(card => {
-  if (filter === "active") return !card.completed
-  if (filter === "completed") return card.completed
-  return true
-})
+  const filteredCards = useMemo(() => {
+  return list.cards.filter(card => {
+    if (filter === "active") return !card.completed
+    if (filter === "completed") return card.completed
+    return true
+  })
+}, [list.cards, filter])
 
   return (
     <div>

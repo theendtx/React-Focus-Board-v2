@@ -1,4 +1,5 @@
 import type { Card as CardType } from "../domain/types"
+import { memo } from "react"
 
 type CardProps = {
   card: CardType
@@ -11,23 +12,18 @@ type CardProps = {
   ) => void
 }
 
-export default function Card({
-  card,
-  boardId,
-  listId,
-  deleteCard
-}: CardProps) {
+function Card({ card, boardId, listId, deleteCard }: CardProps) {
   return (
     <div>
       <span>{card.title}</span>
 
       <button
-        onClick={() =>
-          deleteCard(boardId, listId, card.id)
-        }
+        onClick={() => deleteCard(boardId, listId, card.id)}
       >
         delete
       </button>
     </div>
   )
 }
+
+export default memo(Card)
