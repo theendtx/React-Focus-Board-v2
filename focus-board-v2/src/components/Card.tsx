@@ -14,15 +14,16 @@ type CardProps = {
 
 function Card({ card, boardId, listId, deleteCard }: CardProps) {
   return (
-    <div>
-      <span>{card.title}</span>
+    <article className="task-card">
+      <span className="task-title">{card.title}</span>
 
       <button
+        className="delete-button"
         onClick={() => deleteCard(boardId, listId, card.id)}
       >
-        delete
+        Remove
       </button>
-    </div>
+    </article>
   )
 }
 

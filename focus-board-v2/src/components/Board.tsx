@@ -5,6 +5,7 @@ import type { Filter } from "../domain/types"
 type BoardProps = {
   board: BoardType
   filter: Filter
+  search: string
   addCard: (
     boardId: string,
     listId: string,
@@ -20,12 +21,13 @@ type BoardProps = {
 export default function Board({
   board,
   filter,
+  search,
   addCard,
   deleteCard
 }: BoardProps) {
   return (
-    <div>
-      <h2>{board.title}</h2>
+    <section className="board-card">
+      <h2 className="board-title">{board.title}</h2>
 
       {board.lists.map(list => (
         <List
@@ -33,10 +35,11 @@ export default function Board({
           list={list}
           boardId={board.id}
           filter={filter}
+          search={search}
           addCard={addCard}
           deleteCard={deleteCard}
         />
       ))}
-    </div>
+    </section>
   )
 }
