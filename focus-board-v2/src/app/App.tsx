@@ -39,7 +39,7 @@ export default function App() {
     boardId: string,
     listId: string,
     title: string
-  ) => {
+  ): void => {
 
     if (!title.trim()) return
 
