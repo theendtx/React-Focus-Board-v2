@@ -31,6 +31,10 @@ export function useBoards(initialBoards: Board[]) {
     listId: string,
     title: string
   ) => {
+    const cleanTitle = title.trim()
+
+    if (!cleanTitle) return
+
     setBoards(prev =>
       prev.map(board =>
         board.id === boardId
@@ -44,7 +48,7 @@ export function useBoards(initialBoards: Board[]) {
                         ...list.cards,
                         {
                           id: Date.now().toString(),
-                          title,
+                          title: cleanTitle,
                           completed: false
                         }
                       ]
@@ -83,9 +87,41 @@ export function useBoards(initialBoards: Board[]) {
     )
   }
 
+  const toggleCard = (
+    boardId: string,
+    listId: string,
+    cardId: string
+  ) => {
+    setBoards(prev =>
+      prev.map(board =>
+        board.id === boardId
+          ? {
+              ...board,
+              lists: board.lists.map(list =>
+                list.id === listId
+                  ? {
+                      ...list,
+                      cards: list.cards.map(card =>
+                        card.id === cardId
+                          ? {
+                              ...card,
+                              completed: !card.completed
+                            }
+                          : card
+                      )
+                    }
+                  : list
+              )
+            }
+          : board
+      )
+    )
+  }
+
   return {
     boards,
     addCard,
-    deleteCard
+    deleteCard,
+    toggleCard
   }
 }
